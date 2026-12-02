@@ -1,0 +1,93 @@
+# ==========================================
+# IT Infrastructure Portfolio - Git Ignore
+# ==========================================
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files and backups
+*.tmp
+*.temp
+*.bak
+*.old
+*~
+
+# Credentials and sensitive information
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+credentials.json
+credentials.yml
+credentials.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+
+# Virtual machine disk images
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.qcow2
+*.ova
+*.ovf
+*.vmem
+*.vmss
+*.vmsn
+
+# Operating system and appliance images
+*.iso
+*.img
+
+# GNS3 temporary and runtime files
+project-files/
+*.gns3.backup
+
+# Packet captures - keep only reviewed evidence
+*.pcap
+*.pcapng
+!**/evidence/**/*.pcap
+!**/evidence/**/*.pcapng
+
+# Private logs and data
+private/
+logs/
+*.log
+!**/evidence/**/*.log
+
+# Local database files
+*.sqlite
+*.sqlite3
+*.db
+
+# Personal notes
+personal-notes/
+private-notes.md
