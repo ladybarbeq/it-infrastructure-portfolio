@@ -1,0 +1,84 @@
+##Melbourne Router##
+
+R-MEL-01#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           0   FULL/  -        00:00:32    10.255.0.2      Serial0/3/0
+R-MEL-01#show ip ospf interface brief
+Interface     PID   Area                     IP Address/Mask          Cost  State  Nbrs F/C
+Gig             1   0                       10.10.10.1/255.255.255.0   1     WAIT  0/0
+Gig             1   0                       10.10.20.1/255.255.255.0   1     WAIT  0/0
+Gig             1   0                       10.10.30.1/255.255.255.0   1     WAIT  0/0
+Se0/3/0         1   0                     10.255.0.1/255.255.255.252   64   POINT  0/0
+
+R-MEL-01#show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 1.1.1.1
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.10.10.0 0.0.0.255 area 0
+    10.10.20.0 0.0.0.255 area 0
+    10.10.30.0 0.0.0.255 area 0
+    10.255.0.0 0.0.0.3 area 0
+  Passive Interface(s): 
+    Vlan1
+    GigabitEthernet0/0
+    GigabitEthernet0/1
+    GigabitEthernet0/2
+    Serial0/3/1
+    GigabitEthernet0/0.1
+    GigabitEthernet0/0.20
+    GigabitEthernet0/0.30
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:27:16
+    2.2.2.2              110      00:27:16
+  Distance: (default is 110)
+
+##Sydney Router##
+
+R-SYD-01#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           0   FULL/  -        00:00:38    10.255.0.1      Serial0/3/0
+R-SYD-01#show ip ospf interface brief
+Interface     PID   Area                     IP Address/Mask          Cost  State  Nbrs F/C
+Gig             1   0                       10.20.10.1/255.255.255.0   1     WAIT  0/0
+Gig             1   0                       10.20.20.1/255.255.255.0   1     WAIT  0/0
+Gig             1   0                       10.20.30.1/255.255.255.0   1     WAIT  0/0
+Se0/3/0         1   0                     10.255.0.2/255.255.255.252   64   POINT  0/0
+
+R-SYD-01#show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 2.2.2.2
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.20.10.0 0.0.0.255 area 0
+    10.20.20.0 0.0.0.255 area 0
+    10.20.30.0 0.0.0.255 area 0
+    10.255.0.0 0.0.0.3 area 0
+  Passive Interface(s): 
+    Vlan1
+    GigabitEthernet0/0
+    GigabitEthernet0/1
+    GigabitEthernet0/2
+    Serial0/3/1
+    GigabitEthernet0/0.10
+    GigabitEthernet0/0.20
+    GigabitEthernet0/0.30
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:28:24
+    2.2.2.2              110      00:28:24
+  Distance: (default is 110)
+

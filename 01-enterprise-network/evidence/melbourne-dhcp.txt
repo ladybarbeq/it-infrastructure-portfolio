@@ -1,0 +1,43 @@
+R-MEL-01#show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+10.10.10.21      0010.11BE.2B64           --                     Automatic
+10.10.20.21      0060.3EB8.35E1           --                     Automatic
+10.10.30.21      00E0.8FC4.9D91           --                     Automatic
+R-MEL-01#show ip dhcp pool
+
+Pool MEL-STAFF :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 1
+ Excluded addresses             : 3
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.10.10.1           10.10.10.1       - 10.10.10.254      1    / 3     / 254
+
+Pool MEL-IT :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 1
+ Excluded addresses             : 3
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.10.20.1           10.10.20.1       - 10.10.20.254      1    / 3     / 254
+
+Pool MEL-GUEST :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 1
+ Excluded addresses             : 3
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.10.30.1           10.10.30.1       - 10.10.30.254      1    / 3     / 254

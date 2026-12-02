@@ -1,0 +1,43 @@
+R-SYD-01#show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+10.20.10.21      0004.9AAD.946E           --                     Automatic
+10.20.20.21      0030.F272.4924           --                     Automatic
+10.20.30.21      0040.0B12.1EBE           --                     Automatic
+R-SYD-01#show ip dhcp pool
+
+Pool SYD-STAFF :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 1
+ Excluded addresses             : 3
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.20.10.1           10.20.10.1       - 10.20.10.254      1    / 3     / 254
+
+Pool SYD-IT :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 1
+ Excluded addresses             : 3
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.20.20.1           10.20.20.1       - 10.20.20.254      1    / 3     / 254
+
+Pool SYD-GUEST :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 1
+ Excluded addresses             : 3
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.20.30.1           10.20.30.1       - 10.20.30.254      1    / 3     / 254
