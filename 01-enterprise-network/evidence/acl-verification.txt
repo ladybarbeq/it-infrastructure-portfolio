@@ -1,0 +1,166 @@
+
+==================================================
+CHG-004 — NETWORK ACCESS CONTROL VERIFICATION
+Version: 1.1.0
+Environment: Cisco Packet Tracer
+==================================================
+
+OBJECTIVE
+Restrict Guest VLAN access to corporate Staff and IT
+networks while maintaining legitimate network services.
+
+==================================================
+DEVICE: R-MEL-01
+==================================================
+
+R-MEL-01#sh acc
+Extended IP access list GUEST-RESTRICTION
+    10 deny ip any 10.10.10.0 0.0.0.255
+    20 deny ip any 10.10.20.0 0.0.0.255
+    30 deny ip any 10.20.10.0 0.0.0.255
+    40 deny ip any 10.20.20.0 0.0.0.255
+    50 permit ip any any
+
+R-MEL-01#sh ip int g0/0.30
+GigabitEthernet0/0.30 is up, line protocol is up (connected)
+  Internet address is 10.10.30.1/24
+  Broadcast address is 255.255.255.255
+  Address determined by setup command
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Outgoing access list is not set
+  Inbound  access list is GUEST-RESTRICTION
+  Proxy ARP is enabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is disabled
+  IP fast switching on the same interface is disabled
+  IP Flow switching is disabled
+  IP Fast switching turbo vector
+  IP multicast fast switching is disabled
+  IP multicast distributed fast switching is disabled
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: MCI Check
+  WCCP Redirect outbound is disabled
+  WCCP Redirect inbound is disabled
+  WCCP Redirect exclude is disabled
+
+R-MEL-01#sh ip os ne
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           0   FULL/  -        00:00:32    10.255.0.2      Serial0/3/0
+R-MEL-01#sh ip dh bi
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+
+==================================================
+DEVICE: R-SYD-01
+==================================================
+
+R-SYD-01#sh acc 
+Extended IP access list GUEST-RESTRICTION
+    10 deny ip any 10.10.10.0 0.0.0.255
+    20 deny ip any 10.10.20.0 0.0.0.255
+    30 deny ip any 10.20.10.0 0.0.0.255
+    40 deny ip any 10.20.20.0 0.0.0.255
+    50 permit ip any any (2 match(es))
+
+R-SYD-01#sh ip int g0/0.30
+GigabitEthernet0/0.30 is up, line protocol is up (connected)
+  Internet address is 10.20.30.1/24
+  Broadcast address is 255.255.255.255
+  Address determined by setup command
+  MTU is 1500 bytes
+  Helper address is not set
+  Directed broadcast forwarding is disabled
+  Outgoing access list is not set
+  Inbound  access list is GUEST-RESTRICTION
+  Proxy ARP is enabled
+  Security level is default
+  Split horizon is enabled
+  ICMP redirects are always sent
+  ICMP unreachables are always sent
+  ICMP mask replies are never sent
+  IP fast switching is disabled
+  IP fast switching on the same interface is disabled
+  IP Flow switching is disabled
+  IP Fast switching turbo vector
+  IP multicast fast switching is disabled
+  IP multicast distributed fast switching is disabled
+  Router Discovery is disabled
+  IP output packet accounting is disabled
+  IP access violation accounting is disabled
+  TCP/IP header compression is disabled
+  RTP/IP header compression is disabled
+  Probe proxy name replies are disabled
+  Policy routing is disabled
+  Network address translation is disabled
+  BGP Policy Mapping is disabled
+  Input features: MCI Check
+  WCCP Redirect outbound is disabled
+  WCCP Redirect inbound is disabled
+  WCCP Redirect exclude is disabled
+
+R-SYD-01#sh ip ospf ne
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           0   FULL/  -        00:00:31    10.255.0.1      Serial0/3/0
+R-SYD-01#sh ip dh bi
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+10.20.10.21      0004.9AAD.946E           --                     Automatic
+10.20.20.21      0030.F272.4924           --                     Automatic
+10.20.30.21      0040.0B12.1EBE           --                     Automatic
+
+==================================================
+SECURITY ACCEPTANCE TEST RESULTS
+==================================================
+
+T01 - MEL Guest to MEL Staff: BLOCKED - PASS
+T02 - MEL Guest to MEL IT: BLOCKED - PASS
+T03 - MEL Guest to SYD Staff: BLOCKED - PASS
+T04 - MEL Guest to SYD IT: BLOCKED - PASS
+T05 - SYD Guest to MEL Staff: BLOCKED - PASS
+T06 - SYD Guest to MEL IT: BLOCKED - PASS
+T07 - SYD Guest to SYD Staff: BLOCKED - PASS
+T08 - SYD Guest to SYD IT: BLOCKED - PASS
+T09 - MEL Guest to own gateway: ALLOWED - PASS
+T10 - SYD Guest to own gateway: ALLOWED - PASS
+T11 - Inter-site Guest connectivity: ALLOWED - PASS
+T12 - MEL Staff corporate connectivity: ALLOWED - PASS
+T13 - SYD Staff corporate connectivity: ALLOWED - PASS
+T14 - Guest DHCP renewal at both sites: PASS
+T15 - OSPF adjacency remains FULL: PASS
+
+==================================================
+SUMMARY
+==================================================
+
+Total tests: 15
+Passed: 15
+Failed: 0
+Success rate: 100%
+
+The implemented ACL policy successfully restricts Guest
+access to the protected corporate subnets at both sites.
+
+Existing corporate connectivity, DHCP services and
+OSPF routing remain operational.
+
+Known limitation: Traditional extended ACLs provide
+stateless filtering. Management-plane hardening and
+Guest-to-Guest isolation are outside the current scope.

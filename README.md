@@ -43,7 +43,7 @@ I am currently seeking junior opportunities in Network Engineering, Network Oper
 
 A simulated corporate network connecting Melbourne and Sydney branch offices, designed to demonstrate enterprise networking and infrastructure operations.
 
-### Current Implementation — v1.0.0 Baseline
+### Current Implementation — v1.1.0 Baseline
 
 - Two Cisco routers and two managed switches.
 - Six departmental LAN subnets.
@@ -53,10 +53,12 @@ A simulated corporate network connecting Melbourne and Sydney branch offices, de
 - Point-to-point serial WAN connectivity.
 - OSPFv2 dynamic routing between branch offices.
 - Configuration backups and network verification evidence.
+- Named extended ACLs for Guest VLAN security.
+- Corporate network access restrictions across both sites.
+- Successfully completed 15 security acceptance tests.
 
 ### Upcoming Improvements
 
-- Extended ACLs and guest network isolation.
 - Brisbane branch expansion.
 - Redundant WAN connectivity and routing failover.
 - Internet connectivity using NAT/PAT.

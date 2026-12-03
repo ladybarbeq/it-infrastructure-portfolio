@@ -1,6 +1,6 @@
 # Multi-Site Enterprise Network Infrastructure
 
-**Project status:** In development — v1.0 baseline implemented  
+**Project status:** In development — v1.1.0 network access control implemented  
 **Environment:** Cisco Packet Tracer  
 **Project type:** Personal Infrastructure Lab  
 **Role:** Network Designer and Implementer
@@ -44,6 +44,7 @@ The current implementation consists of:
 | IPv4 subnetting | Structured network addressing |
 | Serial WAN | Inter-site connectivity |
 | OSPFv2 | Dynamic route exchange |
+| Extended ACLs | Guest-to-corporate traffic restrictions |
 
 ## IP Addressing
 
@@ -62,9 +63,9 @@ The current implementation consists of:
 | Change ID | Description | Status |
 |---|---|---|
 | CHG-001 | Melbourne LAN deployment | Completed |
-| CHG-002 | Sydney LAN deployment | Implemented |
-| CHG-003 | Serial WAN and OSPF routing | Implemented |
-| CHG-004 | Extended ACLs and guest network restrictions | Planned |
+| CHG-002 | Sydney LAN deployment | Completed |
+| CHG-003 | Serial WAN and OSPF routing | Completed |
+| CHG-004 | Extended ACLs and guest network restrictions | Completed |
 | CHG-005 | Brisbane expansion and WAN redundancy | Planned |
 | CHG-006 | Internet connectivity and NAT | Planned |
 | CHG-007 | Layer 2 redundancy and network hardening | Planned |
@@ -81,6 +82,48 @@ The following results have been observed through Cisco IOS verification commands
 
 Additional end-to-end connectivity and configuration verification evidence is maintained in the project documentation.
 
+## Network Access Control — v1.1.0
+
+Named extended access control lists (ACLs) have been
+implemented on the Melbourne and Sydney routers to
+restrict Guest VLAN access to corporate networks.
+
+### Implementation
+
+- Named ACL: `GUEST-RESTRICTION`
+- ACL type: Extended IPv4 ACL
+- Applied interface: `GigabitEthernet0/0.30`
+- Direction: Inbound
+- Deployment scope: Melbourne and Sydney
+
+### Security Policy
+
+| Source | Destination | Action |
+|---|---|---|
+| Guest | Melbourne Staff and IT | Deny |
+| Guest | Sydney Staff and IT | Deny |
+| Guest | Own default gateway | Permit |
+| Guest | Remote Guest network | Permit |
+| Guest | DHCP services | Permit |
+| Staff and IT | Corporate networks | Permit |
+
+### Acceptance Testing
+
+All 15 security acceptance tests passed.
+
+- Local and inter-site Guest-to-corporate traffic blocked.
+- Corporate network connectivity maintained.
+- Guest DHCP renewal successful at both sites.
+- OSPF adjacency remained in the FULL state.
+
+[View ACL verification evidence](./evidence/acl-verification.txt)
+
+### Known Limitations
+
+- Traditional ACLs provide stateless packet filtering.
+- Guest-to-Guest communication remains permitted.
+- Management-plane hardening is planned for a later phase.
+
 ## Key Skills Demonstrated
 
 - Enterprise network design
@@ -91,12 +134,18 @@ Additional end-to-end connectivity and configuration verification evidence is ma
 - Network verification and troubleshooting
 - Technical documentation
 - Configuration and change management
+- Extended access control list configuration
+- Network security policy implementation
+- Security acceptance and regression testing
 
 ## Future Development
 
-The next development phase will introduce extended access control lists to restrict guest access to corporate resources.
+The next phase will introduce a Brisbane branch and
+redundant WAN connectivity using OSPF.
 
-Subsequent phases will implement WAN failover, NAT/PAT, Layer 2 redundancy, infrastructure hardening and network monitoring.
+Subsequent phases will implement routing failover,
+NAT/PAT, Layer 2 redundancy, infrastructure hardening,
+network monitoring and automation.
 
 ## Disclaimer
 
